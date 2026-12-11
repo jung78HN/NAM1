@@ -2,6 +2,8 @@
 
 순수 HTML, CSS, JavaScript로 만든 반응형 자기소개 사이트입니다. GitHub 공개 저장소 목록을 프로젝트 카드로 보여 줍니다.
 
+프로젝트 수행 내용은 [NAM1-summary.md](NAM1-summary.md)에 정리했습니다. 전체 원본 파일을 한 문서에서 확인하려면 [NAM1-project.md](NAM1-project.md)를 참고하세요.
+
 ## 실행
 
 VS Code에서 프로젝트 폴더를 열고 Live Server 확장(ritwickdey.LiveServer)을 설치합니다. index.html을 우클릭해 **Open with Live Server**를 선택합니다.
