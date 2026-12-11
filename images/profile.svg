@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">
+  <rect width="160" height="160" rx="20" fill="#e0d8f8"/>
+  <circle cx="80" cy="74" r="47" fill="#5438ae"/>
+  <path d="M0 145Q79 116 160 145v15H0z" fill="#b7a2f1"/>
+  <text x="80" y="86" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="750" font-size="37" fill="#fff">HJ</text>
+</svg>

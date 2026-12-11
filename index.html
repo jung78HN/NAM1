@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="웹 개발을 배우는 남현정의 포트폴리오">
+  <title>남현정 | 포트폴리오</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#home">본문으로 이동</a>
+  <header class="site-header">
+    <nav class="wrap nav" aria-label="주 메뉴">
+      <a class="brand" href="#home">현정<span>.</span></a>
+      <div id="menu" class="menu">
+        <a href="#about">소개</a><a href="#skills">기술</a><a href="#projects">프로젝트</a><a href="#resume">이력서</a><a href="#contact">문의</a>
+      </div>
+      <button id="theme" class="icon" type="button" aria-label="다크 모드" aria-pressed="false"><span aria-hidden="true">☾</span></button>
+      <button id="menu-toggle" class="icon" type="button" aria-controls="menu" aria-expanded="false" aria-label="메뉴 열기"><span aria-hidden="true">☰</span></button>
+    </nav>
+  </header>
+  <main>
+    <section id="home" class="hero">
+      <div class="wrap hero-inner">
+        <div>
+          <p class="eyebrow">남현정의 포트폴리오</p>
+          <h1>안녕하세요,<br>남현정입니다<span>.</span></h1>
+          <p class="intro">HTML, CSS, JavaScript를 배우며<br>브라우저에서 작동하는 웹사이트를 만들고 있어요.</p>
+          <a class="button" href="#projects">프로젝트 보기 <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="hero-art" aria-hidden="true"><span>&lt;</span><span>/</span><span>&gt;</span></div>
+      </div>
+    </section>
+    <section id="about" class="wrap section reveal">
+      <p class="eyebrow">About</p>
+      <h2>저를 소개합니다</h2>
+      <div class="about">
+        <img src="images/profile.svg" width="160" height="160" alt="현정의 이니셜 HJ가 들어간 프로필 일러스트">
+        <div><p>개발 환경을 세팅하는 실습에서 시작해, 이제는 직접 만든 화면에 동작을 더하는 과정을 배우고 있습니다.</p>
+        <p>이 포트폴리오에는 기기 화면에 맞춰 바뀌는 레이아웃과 GitHub에서 가져온 프로젝트 목록을 담았습니다.</p></div>
+      </div>
+    </section>
+    <section id="skills" class="wrap section reveal">
+      <p class="eyebrow">Skills</p><h2>사용한 기술</h2>
+      <ul class="skills">
+        <li><strong>HTML</strong><span>시맨틱 구조와 접근 가능한 폼</span></li>
+        <li><strong>CSS</strong><span>Flexbox, Grid, 반응형 디자인</span></li>
+        <li><strong>JavaScript</strong><span>이벤트 처리, DOM 업데이트, Fetch</span></li>
+        <li><strong>Git &amp; GitHub</strong><span>버전 관리와 프로젝트 공유</span></li>
+      </ul>
+    </section>
+    <section id="projects" class="wrap section reveal">
+      <p class="eyebrow">Projects</p><h2>GitHub 프로젝트</h2>
+      <p id="project-status" role="status"></p>
+      <button id="retry" class="button secondary" type="button" hidden>다시 시도</button>
+      <div id="project-list" class="projects" aria-busy="false"></div>
+      <noscript>프로젝트 목록을 보려면 JavaScript를 활성화해 주세요.</noscript>
+    </section>
+    <section id="resume" class="wrap section reveal">
+      <p class="eyebrow">Resume</p>
+      <div class="section-heading">
+        <div>
+          <h2>경험과 자격</h2>
+          <p>개인정보를 제외하고 학력, 활동, 자격증을 정리했습니다.</p>
+        </div>
+        <a class="button secondary" href="resume.md" download>Markdown 다운로드</a>
+      </div>
+      <div class="resume-grid">
+        <article class="resume-block">
+          <h3>지원 정보</h3>
+          <dl class="resume-list">
+            <div><dt>직업</dt><dd>취업준비생</dd></div>
+            <div><dt>희망 직무</dt><dd>사회복지사</dd></div>
+          </dl>
+        </article>
+        <article class="resume-block">
+          <h3>학력</h3>
+          <dl class="resume-list">
+            <div><dt>2001</dt><dd>창원문성대학교 관광통역과 졸업</dd></div>
+          </dl>
+        </article>
+        <article class="resume-block resume-wide">
+          <h3>경력 및 활동</h3>
+          <ul class="resume-items">
+            <li><strong>2000.06–2001.08</strong><span>주식회사 대동주택 · 총무부 비서직</span></li>
+            <li><strong>2005.06–2006.11</strong><span>경남대한건축사협회 · 관리부</span></li>
+            <li><strong>2017.03–2018.12</strong><span>초등학교 ‘책 읽어주는 엄마’ 봉사활동</span></li>
+            <li><strong>2020.03–2026.01.22</strong><span>1365포털 국내 봉사활동 · 총 489시간 40분</span></li>
+          </ul>
+        </article>
+        <article class="resume-block resume-wide">
+          <h3>자격증</h3>
+          <ul class="resume-items credentials">
+            <li><strong>2025.05.19</strong><span>사회복지사 자격증 · 보건복지부</span></li>
+            <li><strong>2023.12.21</strong><span>요양보호사 자격증 · 경남도지사</span></li>
+            <li><strong>2023.08.27</strong><span>ITQ 한글 컴퓨터 자격증 · 공인자격증</span></li>
+            <li><strong>2008.06.22</strong><span>한국네일협회 1급 자격증</span></li>
+            <li><strong>2003.10.10</strong><span>자동차운전면허 2종 보통</span></li>
+            <li><strong>2001.08.30</strong><span>국내여행 안내원 자격증</span></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+    <section id="contact" class="wrap section reveal">
+      <p class="eyebrow">Contact</p><h2>문의하기</h2>
+      <p>문의 양식의 입력을 확인하는 실습입니다. 메시지는 저장되거나 전송되지 않습니다.</p>
+      <form id="contact-form" novalidate>
+        <label for="name">이름</label>
+        <input id="name" name="name" autocomplete="name" required aria-describedby="name-error">
+        <p id="name-error" class="error"></p>
+        <label for="email">이메일</label>
+        <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error">
+        <p id="email-error" class="error"></p>
+        <label for="message">메시지</label>
+        <textarea id="message" name="message" rows="5" required aria-describedby="message-error"></textarea>
+        <p id="message-error" class="error"></p>
+        <button class="button" type="submit">입력 확인</button>
+        <p id="form-status" role="status"></p>
+      </form>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="wrap footer-inner">
+    <small>© 남현정</small><a href="https://github.com/jung78HN">GitHub ↗</a>
+  </div></footer>
+  <button id="to-top" class="icon to-top" type="button" aria-label="맨 위로 이동" hidden>↑</button>
+</body>
+</html>
