@@ -45,5 +45,3 @@ GitHub API의 응답은 구조분해 할당으로 필요한 값을 꺼내고 `ma
 
 저장소의 **Settings → Pages**에서 **Deploy from a branch**를 선택하고 게시할 브랜치의 **/(root)**를 지정합니다. 게시 주소는 Pages 설정에 표시된 URL을 확인합니다.
 
-<img width="1163" height="666" alt="스크린샷 2026-12-13 132143" src="https://github.com/user-attachments/assets/d09b6532-436a-4476-ab4e-d17fa57f4507" />
-
