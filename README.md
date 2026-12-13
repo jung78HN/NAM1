@@ -45,3 +45,14 @@ GitHub API의 응답은 구조분해 할당으로 필요한 값을 꺼내고 `ma
 
 저장소의 **Settings → Pages**에서 **Deploy from a branch**를 선택하고 게시할 브랜치의 **/(root)**를 지정합니다. 게시 주소는 Pages 설정에 표시된 URL을 확인합니다.
 
+## 스크린샷
+
+같은 이력서 화면을 밝은 모드와 다크 모드에서 캡처했습니다. 테마에 따라 배경, 글자, 카드 색상이 바뀌는 모습을 비교할 수 있습니다.
+
+### 데스크톱 · 밝은 모드
+
+![밝은 모드의 데스크톱 이력서 화면](screenshots/desktop-light.png)
+
+### 데스크톱 · 다크 모드
+
+![다크 모드의 데스크톱 이력서 화면](screenshots/desktop-dark.png)
