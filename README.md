@@ -66,3 +66,7 @@ GitHub API의 응답은 구조분해 할당으로 필요한 값을 꺼내고 `ma
 #### 모바일 첫 화면 추가 예시
 
 ![모바일에서 캡처한 남현정 포트폴리오 첫 화면](screenshots/mobile-extra.png)
+
+#### 모바일 레이아웃 · 다크 모드
+
+![다크 모드를 적용한 남현정 포트폴리오의 모바일 첫 화면](screenshots/mobile-dark.png)
