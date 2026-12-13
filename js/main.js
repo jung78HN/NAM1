@@ -30,26 +30,31 @@ document.addEventListener('keydown', ({ key }) => {
 menu.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeMenu));
 desktop.addEventListener('change', closeMenu);
 
-let theme = 'light';
+const systemTheme = matchMedia('(prefers-color-scheme: dark)');
+let chosenTheme = null;
 try {
-  theme = localStorage.getItem('portfolio-theme') === 'dark' ? 'dark' : 'light';
+  const storedTheme = localStorage.getItem('portfolio-theme');
+  if (storedTheme === 'dark' || storedTheme === 'light') chosenTheme = storedTheme;
 } catch {
   // Storage may be disabled by the browser.
 }
+const currentTheme = () => chosenTheme ?? (systemTheme.matches ? 'dark' : 'light');
 const renderTheme = () => {
+  const theme = currentTheme();
   document.documentElement.dataset.theme = theme;
   themeToggle.setAttribute('aria-pressed', String(theme === 'dark'));
   themeToggle.querySelector('span').textContent = theme === 'dark' ? '☀' : '☾';
 };
 themeToggle.addEventListener('click', () => {
-  theme = theme === 'dark' ? 'light' : 'dark';
+  chosenTheme = currentTheme() === 'dark' ? 'light' : 'dark';
   renderTheme();
   try {
-    localStorage.setItem('portfolio-theme', theme);
+    localStorage.setItem('portfolio-theme', chosenTheme);
   } catch {
     // The current page can still switch themes.
   }
 });
+systemTheme.addEventListener('change', renderTheme);
 renderTheme();
 
 const renderScroll = () => {
@@ -74,6 +79,9 @@ const username = 'jung78HN';
 const projects = select('#project-list');
 const projectStatus = select('#project-status');
 const retry = select('#retry');
+const projectFilter = select('#project-filter');
+const languageSelect = select('#project-language');
+let selectedLanguage = '';
 let projectState = { status: 'loading', repositories: [], rateLimited: false };
 
 const projectCard = ({ name, description, language, html_url }) => {
@@ -110,14 +118,27 @@ const renderProjects = () => {
       ? '프로젝트를 불러올 수 없습니다. GitHub 요청이 제한되었습니다. 잠시 후 다시 시도해 주세요.'
       : '프로젝트를 불러올 수 없습니다.'
   };
-  const cards = repositories.map(projectCard);
+  const visibleRepositories = selectedLanguage
+    ? repositories.filter(({ language }) => language === selectedLanguage)
+    : repositories;
+  const cards = visibleRepositories.map(projectCard);
+  projectFilter.hidden = status !== 'success' || languageSelect.options.length < 2;
   projects.replaceChildren(...cards);
   projects.setAttribute('aria-busy', String(status === 'loading'));
-  projectStatus.textContent = messages[status];
+  projectStatus.textContent = status === 'success' && selectedLanguage
+    ? `${selectedLanguage} 프로젝트 ${cards.length}개`
+    : messages[status];
   retry.hidden = status !== 'error';
 };
 
+languageSelect.addEventListener('change', () => {
+  selectedLanguage = languageSelect.value;
+  renderProjects();
+});
+
 const loadProjects = async () => {
+  selectedLanguage = '';
+  languageSelect.replaceChildren(new Option('전체', ''));
   projectState = { status: 'loading', repositories: [], rateLimited: false };
   renderProjects();
   let rateLimited = false;
@@ -137,6 +158,9 @@ const loadProjects = async () => {
       repositories.push(...batch);
       if (batch.length < 100) break;
     }
+    const languages = [...new Set(repositories.map(({ language }) => language).filter(Boolean))];
+    languages.sort((first, second) => first.localeCompare(second));
+    languageSelect.append(...languages.map((language) => new Option(language, language)));
     projectState = { status: repositories.length ? 'success' : 'empty', repositories, rateLimited: false };
     renderProjects();
   } catch {
