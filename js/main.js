@@ -84,19 +84,21 @@ const languageSelect = select('#project-language');
 let selectedLanguage = '';
 let projectState = { status: 'loading', repositories: [], rateLimited: false };
 
+// Escape repository values before inserting them into HTML text.
+const escapeCardText = (value) => String(value ?? '')
+  .replaceAll('&', '&amp;')
+  .replaceAll('<', '&lt;')
+  .replaceAll('>', '&gt;');
+
 const projectCard = ({ name, description, language, html_url }) => {
   const card = document.createElement('article');
   card.className = 'card';
-  // Use a template for static markup and textContent for untrusted API values.
   card.innerHTML = `
-    <h3></h3>
-    <p class="description"></p>
-    <p class="language"></p>
+    <h3>${escapeCardText(name)}</h3>
+    <p class="description">${escapeCardText(description || '저장소 설명이 없습니다.')}</p>
+    <p class="language">${escapeCardText(language || '언어 정보 없음')}</p>
     <a>저장소 보기 ↗</a>
   `;
-  card.querySelector('h3').textContent = name;
-  card.querySelector('.description').textContent = description || '저장소 설명이 없습니다.';
-  card.querySelector('.language').textContent = language || '언어 정보 없음';
   const url = new URL(html_url);
   const link = card.querySelector('a');
   if (url.origin === 'https://github.com') {
