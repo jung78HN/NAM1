@@ -110,8 +110,8 @@
     </section>
     <section id="contact" class="wrap section reveal">
       <p class="eyebrow">Contact</p><h2>문의하기</h2>
-      <p>문의 양식의 입력을 확인하는 실습입니다. 메시지는 저장되거나 전송되지 않습니다.</p>
-      <form id="contact-form" novalidate>
+      <p>입력하신 이름, 이메일, 메시지는 Formspree를 통해 전달됩니다.</p>
+      <form id="contact-form" method="post" data-formspree-endpoint="" novalidate>
         <label for="name">이름</label>
         <input id="name" name="name" autocomplete="name" required aria-describedby="name-error">
         <p id="name-error" class="error"></p>
@@ -121,7 +121,7 @@
         <label for="message">메시지</label>
         <textarea id="message" name="message" rows="5" required aria-describedby="message-error"></textarea>
         <p id="message-error" class="error"></p>
-        <button class="button" type="submit">입력 확인</button>
+        <button class="button" type="submit" disabled>Send</button>
         <p id="form-status" role="status"></p>
       </form>
     </section>

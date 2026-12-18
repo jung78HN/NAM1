@@ -173,6 +173,7 @@ loadProjects();
 
 const form = select('#contact-form');
 const formStatus = select('#form-status');
+const sendButton = form.querySelector('button[type="submit"]');
 const fields = [...form.querySelectorAll('input, textarea')];
 const fieldErrors = new Map();
 const requiredErrors = {
@@ -190,22 +191,56 @@ const validateField = (field) => {
   field.setAttribute('aria-invalid', String(Boolean(error)));
 };
 
+const showFormStatus = (message, isError = false) => {
+  formStatus.textContent = message;
+  formStatus.classList.toggle('error', isError);
+};
+
 fields.forEach((field) => {
   field.addEventListener('input', () => {
     validateField(field);
-    formStatus.textContent = '';
+    showFormStatus('');
   });
 });
 
-form.addEventListener('submit', (event) => {
+form.addEventListener('submit', async (event) => {
   event.preventDefault();
+  if (sendButton.disabled) return;
+
   fields.forEach(validateField);
   const firstInvalid = fields.find((field) => fieldErrors.get(field));
   if (firstInvalid) {
-    formStatus.textContent = '';
+    showFormStatus('');
     firstInvalid.focus();
     return;
   }
-  form.reset();
-  formStatus.textContent = '입력 확인이 완료되었습니다.';
+
+  const endpoint = form.dataset.formspreeEndpoint.trim();
+  if (!/^https:\/\/formspree\.io\/f\/[a-z0-9]+\/?$/i.test(endpoint)) {
+    showFormStatus('문의 전송 설정이 완료되지 않았습니다. 잠시 후 다시 시도해 주세요.', true);
+    return;
+  }
+
+  sendButton.disabled = true;
+  fields.forEach((field) => { field.readOnly = true; });
+  showFormStatus('메시지를 보내는 중입니다…');
+
+  try {
+    const response = await fetch(endpoint, {
+      method: 'POST',
+      headers: { Accept: 'application/json' },
+      body: new FormData(form),
+      signal: AbortSignal.timeout(15000)
+    });
+    if (!response.ok) throw new Error(`Formspree HTTP ${response.status}`);
+
+    form.reset();
+    showFormStatus('문의해 주셔서 감사합니다. 메시지가 접수되었습니다.');
+  } catch {
+    showFormStatus('메시지를 보내지 못했습니다. 잠시 후 다시 시도해 주세요.', true);
+  } finally {
+    fields.forEach((field) => { field.readOnly = false; });
+    sendButton.disabled = false;
+  }
 });
+sendButton.disabled = false;

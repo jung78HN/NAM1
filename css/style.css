@@ -105,6 +105,7 @@ form label { font-weight: 700; }
 form input, form textarea { width: 100%; padding: .7rem .8rem; border: 1px solid var(--line); border-radius: .65rem; background: var(--surface); color: var(--ink); }
 form textarea { resize: vertical; }
 form button { justify-self: start; }
+form button:disabled { opacity: .65; cursor: default; transform: none; box-shadow: none; }
 .error { margin: 0 0 .55rem; color: var(--danger); font-size: .9rem; }
 [aria-invalid="true"] { border-color: var(--danger); }
 #form-status { margin: 0; }
