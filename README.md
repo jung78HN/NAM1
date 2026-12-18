@@ -71,7 +71,7 @@
 | 제출 항목 | 확인 상태 |
 | --- | --- |
 | GitHub 저장소 URL | [jung78HN/NAM1](https://github.com/jung78HN/NAM1) |
-| GitHub Pages 배포 URL | 배포 후 외부 접속 확인 필요 |
+| GitHub Pages 배포 URL | [남현정 포트폴리오](https://jung78hn.github.io/NAM1/) |
 | 데스크톱·모바일·다크 모드 스크린샷 | 아래 [스크린샷](#스크린샷)에서 확인 가능 |
 
 ## 스크린샷
