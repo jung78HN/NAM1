@@ -5,6 +5,7 @@
 - [GitHub 저장소](https://github.com/jung78HN/NAM1)
 - [GitHub Pages 배포 사이트](https://jung78hn.github.io/NAM1/)
 - [프로젝트 수행 요약](NAM1-summary.md)
+- [평가 보충 자료 · 예상 질문과 시연 순서](NAM1-evaluation-guide.md)
 - [프로젝트 원본 파일 보관본](NAM1-project.md)
 
 ## 실행 방법
