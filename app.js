@@ -27,7 +27,9 @@ document.addEventListener('keydown', ({ key }) => {
   }
 });
 
-menu.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeMenu));
+menu.addEventListener('click', ({ target }) => {
+  if (target instanceof Element && target.closest('a[href]')) closeMenu();
+});
 desktop.addEventListener('change', closeMenu);
 
 const systemTheme = matchMedia('(prefers-color-scheme: dark)');
@@ -41,9 +43,10 @@ try {
 const currentTheme = () => chosenTheme ?? (systemTheme.matches ? 'dark' : 'light');
 const renderTheme = () => {
   const theme = currentTheme();
-  document.documentElement.dataset.theme = theme;
-  themeToggle.setAttribute('aria-pressed', String(theme === 'dark'));
-  themeToggle.querySelector('span').textContent = theme === 'dark' ? '☀' : '☾';
+  const isDark = theme === 'dark';
+  document.documentElement.classList.toggle('dark', isDark);
+  themeToggle.setAttribute('aria-pressed', String(isDark));
+  themeToggle.querySelector('span').textContent = isDark ? '☀' : '☾';
 };
 themeToggle.addEventListener('click', () => {
   chosenTheme = currentTheme() === 'dark' ? 'light' : 'dark';
@@ -66,8 +69,8 @@ toTop.addEventListener('click', () => window.scrollTo({ top: 0 }));
 renderScroll();
 
 const observer = new IntersectionObserver((entries) => {
-  entries.forEach(({ isIntersecting, target }) => {
-    if (isIntersecting) {
+  entries.forEach(({ isIntersecting, intersectionRatio, target }) => {
+    if (isIntersecting && intersectionRatio >= 0.2) {
       target.classList.add('visible');
       observer.unobserve(target);
     }
@@ -81,8 +84,7 @@ const projectStatus = select('#project-status');
 const retry = select('#retry');
 const projectFilter = select('#project-filter');
 const languageSelect = select('#project-language');
-let selectedLanguage = '';
-let projectState = { status: 'loading', repositories: [], rateLimited: false };
+let projectState = { status: 'loading', repositories: [], rateLimited: false, selectedLanguage: '' };
 
 // Escape repository values before inserting them into HTML text.
 const escapeCardText = (value) => String(value ?? '')
@@ -111,14 +113,14 @@ const projectCard = ({ name, description, language, html_url }) => {
 };
 
 const renderProjects = () => {
-  const { status, repositories, rateLimited } = projectState;
+  const { status, repositories, rateLimited, selectedLanguage } = projectState;
   const messages = {
     loading: '프로젝트를 불러오는 중…',
     success: `공개 저장소 ${repositories.length}개`,
     empty: '표시할 프로젝트가 없습니다.',
     error: rateLimited
-      ? '프로젝트를 불러올 수 없습니다. GitHub 요청이 제한되었습니다. 잠시 후 다시 시도해 주세요.'
-      : '프로젝트를 불러올 수 없습니다.'
+      ? 'GitHub 요청이 제한되었습니다. 잠시 후 다시 시도해 주세요.'
+      : '프로젝트를 불러올 수 없습니다. 연결을 확인하고 다시 시도해 주세요.'
   };
   const visibleRepositories = selectedLanguage
     ? repositories.filter(({ language }) => language === selectedLanguage)
@@ -134,14 +136,13 @@ const renderProjects = () => {
 };
 
 languageSelect.addEventListener('change', () => {
-  selectedLanguage = languageSelect.value;
+  projectState = { ...projectState, selectedLanguage: languageSelect.value };
   renderProjects();
 });
 
 const loadProjects = async () => {
-  selectedLanguage = '';
   languageSelect.replaceChildren(new Option('전체', ''));
-  projectState = { status: 'loading', repositories: [], rateLimited: false };
+  projectState = { status: 'loading', repositories: [], rateLimited: false, selectedLanguage: '' };
   renderProjects();
   let rateLimited = false;
   try {
@@ -163,10 +164,10 @@ const loadProjects = async () => {
     const languages = [...new Set(repositories.map(({ language }) => language).filter(Boolean))];
     languages.sort((first, second) => first.localeCompare(second));
     languageSelect.append(...languages.map((language) => new Option(language, language)));
-    projectState = { status: repositories.length ? 'success' : 'empty', repositories, rateLimited: false };
+    projectState = { ...projectState, status: repositories.length ? 'success' : 'empty', repositories };
     renderProjects();
   } catch {
-    projectState = { status: 'error', repositories: [], rateLimited };
+    projectState = { ...projectState, status: 'error', repositories: [], rateLimited };
     renderProjects();
   }
 };
